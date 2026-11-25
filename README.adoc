@@ -1,0 +1,48 @@
+= de-5000-adapters 
+
+A set of adapters for the DE-5000 LCR meter.
+
+[WARNING]
+====
+[.big]#*UNTESTED*#
+
+... insert here ...
+
+*Status:* Awaiting PCB delivery and sourcing of parts.
+====
+
+
+== References
+
+Original design by FHM (Jan 2021) in references folder.
+
+== Modified adapters
+
+1. Adapter with BNC / SMA breakout.
+
+== Notes
+
+== Ordering
+* US / Canada: OSHPark https://oshpark.com/shared_projects/5y6FeQE9[Order Link]
+* China: JLCPCB https://jlcpcb.com/quote[Upload Gerbers from release folder]
+
+== Future Work
+* Verify the PCB works as expected.
+* Add OSHW license and attribution.
+
+== Design
+
+=== Schematic (Rev1)
+
+image::README.assets/image-20260909163049997.png[]
+
+=== PCB (Rev1)
+
+[cols="a,a", frame=none, grid=none]
+|===
+| image::README.assets/image-20260909163140836.png[width=300]
+| image::README.assets/image-20260909163228986.png[width=300]
+|===
+
+
+
