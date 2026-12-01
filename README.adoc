@@ -1,48 +1,112 @@
-= de-5000-adapters 
+= DE-5000 LCR Adapter To SMA / BNC
 
-A set of adapters for the DE-5000 LCR meter.
+Adapter that breaks out the `LCUR`, `LPOT`, `HPOT`, `HCUR`, and `GUARD` to RF connectors (SMA or BNC).
+
+For the DER EE DE-5000 LCR meter.
 
 [WARNING]
 ====
 [.big]#*UNTESTED*#
 
-... insert here ...
+This hardware revision has not yet been mechanically verified on a physical DE-5000.
+Do not force the card edge into the meter if the PCB thickness exceeds 1.0 mm.
 
 *Status:* Awaiting PCB delivery and sourcing of parts.
 ====
 
+image::kicad/de5000_adapter_1/release/1.00/DE5000 Adapter SMA BNC - View 3D Top - 1.00.png[DE-5000 Adapter Top 3D View,align="center"]
+
+== Repository Structure
+
+[source,text]
+----
+.
+├── README.adoc
+├── kicad/
+│   ├── de5000_adapter_1/          # Combined SMA/BNC adapter KiCad project & release artifacts.
+│   └── de5000_extra_parts.pretty/ # Custom KiCad footprints.
+└── references/
+    ├── 07145618b53345309710ee12c9af891c.kicad_pcb  # Original FHM reference layout (Jan 2021).
+    ├── blogs-and-forums/          # Archived EEVblog teardown & mod threads.
+    ├── images/                    # Reference photos.
+    └── manuals/                   # DE-5000 documentation.
+----
 
 == References
 
-Original design by FHM (Jan 2021) in references folder.
+* Original design by FHM (Jan 2021) in `references/`.
+* Community 4-wire BNC/Kelvin modifications and enclosure concepts from the https://www.eevblog.com/forum/index.php?topic=62799.0[EEVblog DE-5000 TL-21 mod thread].
 
-== Modified adapters
+== Modified Adapters
 
-1. Adapter with BNC / SMA breakout.
+1. **BNC / SMA Breakout Adapter (Rev1):** Breaks out `LCUR`, `LPOT`, `HPOT`, and `HCUR` to four coaxial connectors with all outer shields tied to the meter's central `GUARD` terminal. Uses shared through-hole footprints compatible with either SMA or BNC vertical/right-angle PCB jacks (~6.30–6.35 mm ground-post pitch).
+
+== BOM (Rev1)
+
+No passive components are required. Populate **4x** of *either* the SMA or BNC connector option below:
+
+[cols="1,2,2,3", options="header"]
+|===
+| Qty | Type | Manufacturer / Part Number | Notes
+
+| 4
+| SMA Jack (PCB Mount)
+| Rosenberger `32K153-400`
+| `6.35 mm x 6.35 mm` ground post spacing (obsolete; check surplus/stock or drop-in equivalents)
+
+| 4
+| BNC Jack (PCB Mount)
+| TE Connectivity / Linx `CONBNC001`
+| `6.30 mm x 6.30 mm` ground post spacing
+|===
 
 == Notes
 
+* **Board Thickness:** Must be fabricated at **0.8 mm or 1.0 mm**. Standard 1.6 mm PCBs will not fit the DE-5000's internal spring contacts and risk damaging the socket.
+* **Surface Finish:** Specify **2u" ENIG** for durable, low-resistance edge-finger mating and flat pads.
+* **Flux Removal:** Clean all solder flux residue thoroughly with IPA after assembly. Residual flux across the edge-card pads can introduce parasitic MΩ leakage paths that skew high-impedance measurements.
+* **Calibration:** Always perform an Open/Short calibration on the DE-5000 with the adapter and test leads/fixture attached in their measurement geometry before taking readings.
+
 == Ordering
-* US / Canada: OSHPark https://oshpark.com/shared_projects/5y6FeQE9[Order Link]
-* China: JLCPCB https://jlcpcb.com/quote[Upload Gerbers from release folder]
+
+[cols="1,1,3", options="header"]
+|===
+| Parameter | Specification | Notes
+
+| Dimensions
+| `76 mm x 35.2 mm`
+| 2-layer board
+
+| Thickness
+| `0.8 mm` or `1.0 mm`
+| **Do not use 1.6 mm**
+
+| Surface Finish
+| `2u" ENIG`
+| Recommended for edge-connector wear resistance
+|===
+
+* **US / Canada:** OSHPark — https://oshpark.com/shared_projects/EAnFYibY[Order Link] *(Select the `0.8 mm` 2-layer 2oz option — do not order the default `1.6 mm` stackup)*
+* **China:** JLCPCB — https://jlcpcb.com/quote[Upload Gerbers from `kicad/de5000_adapter_1/release/` folder] *(Select `0.8 mm` or `1.0 mm` thickness and `ENIG` finish)*
 
 == Future Work
-* Verify the PCB works as expected.
+
+* Verify mechanical fit in the DE-5000 slot and electrical continuity / isolation.
+* Add option for TVS / diode protection since DE-5000 lacks it internally.  Maybe SOT-23 BAV199 or SOD-123 uni-directional or bi-directional TVS depending on DE-5000 waveform and bias.
+* Design a 3D-printable enclosure / strain-relief shell (similar to the EEVblog forum designs) to support the connectors mechanically and clear the benchtop when the DE-5000 tilt stand is deployed.
+* Split the combined adapter into two dedicated PCB variants: one strictly for SMA and one strictly for BNC.
 * Add OSHW license and attribution.
 
 == Design
 
 === Schematic (Rev1)
 
-image::README.assets/image-20260909163049997.png[]
+T.B.D. -- I just modified the PCB manually, added required nets, added required footprints, and assigned nets to the pads.
 
 === PCB (Rev1)
 
 [cols="a,a", frame=none, grid=none]
 |===
-| image::README.assets/image-20260909163140836.png[width=300]
-| image::README.assets/image-20260909163228986.png[width=300]
+| image::kicad/de5000_adapter_1/release/1.00/DE5000 Adapter SMA BNC - View 3D Top - 1.00.png[width=300]
+| image::kicad/de5000_adapter_1/release/1.00/DE5000 Adapter SMA BNC - View 3D Bottom - 1.00.png[width=300]
 |===
-
-
-
