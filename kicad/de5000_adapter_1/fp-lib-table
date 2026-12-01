@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "de5000_extra_parts") (type "KiCad") (uri "/mnt/hgfs/de-5000/kicad/de5000_extra_parts_lib/de5000_extra_parts.pretty") (options "") (descr ""))
+)
