@@ -91,11 +91,19 @@ No passive components are required. Populate **4x** of *either* the SMA or BNC c
 
 == Future Work
 
-* Verify mechanical fit in the DE-5000 slot and electrical continuity / isolation.
-* Add option for TVS / diode protection since DE-5000 lacks it internally.  Maybe SOT-23 BAV199 or SOD-123 uni-directional or bi-directional TVS depending on DE-5000 waveform and bias.
-* Design a 3D-printable enclosure / strain-relief shell (similar to the EEVblog forum designs) to support the connectors mechanically and clear the benchtop when the DE-5000 tilt stand is deployed.
-* Split the combined adapter into two dedicated PCB variants: one strictly for SMA and one strictly for BNC.
-* Add OSHW license and attribution.
+. Verify mechanical fit in the DE-5000 slot and electrical continuity / isolation.
+
+. Add option for TVS / diode protection since DE-5000 lacks it internally.
+.. Maybe SOT-23 BAV199 or SOD-123 uni-directional or bi-directional TVS depending on DE-5000 waveform and bias.
+.. DE-5000 has internal series resistors: 100R on HPOT and LPOT (1206?), 100R-10MR on LCUR (0603), and 100R-1MR on HCUR (1206?).
+.. Verified that the DE-5000 output is sinusoidal, centered at 0V with a peak-to-peak amplitude of 2.0 V (+1Vpk to -1Vpk) at all frequencies.
+.. Max protection could be offered by 3x series connected diodes for HCUR and HPOT, and 2x series connected diodes for LCUR and LPOT, but then HPOT and LPOT would be dissimilar (less capacitance on HPOT).  3 diodes would be 0.33V per diode (2uA leakage @ Vpk?). LCUR and LPOT are at 0V during normal operation so no leakage and capacitance to shield should have no effect (other than TIA stability?).  Cables will add more capacitance than 10-20pF diodes.  On HCUR, two diodes may add some distortion (bring up the 2nd and 3rd harmonic).
+. Add manual switchable 10:1 divider on HCUR output to change from +-1V to +-100mV stimulus (to not activate the junctions of the DUT).  HCUR actually drives through 100R - 1MR resistors, so this might be difficult (depending on how it chooses the drive resistor).
+. Design a 3D-printable enclosure / strain-relief shell (similar to the EEVblog forum designs) to support the connectors mechanically and clear the benchtop when the DE-5000 tilt stand is deployed.
+
+. Split the combined adapter into two dedicated PCB variants: one strictly for SMA and one strictly for BNC.
+
+. Add OSHW license and attribution.
 
 == Design
 
